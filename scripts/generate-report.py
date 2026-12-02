@@ -71,6 +71,7 @@ class TaskEntry(TypedDict):
 
 class ProjectTrackerPayload(TypedDict):
     project_name: str
+    tracker_repository: str
     chain_id: int
     consensus: str
     baseline_source: str

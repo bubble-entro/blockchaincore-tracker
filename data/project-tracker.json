@@ -1,5 +1,6 @@
 {
   "project_name": "Loaffinity / NXN Private Blockchain Ecosystem",
+  "tracker_repository": "https://github.com/bubble-entro/blockchaincore-tracker.git",
   "chain_id": 235,
   "consensus": "QBFT (3s block time, 45s empty block period, 30M gas limit, Prague fork)",
   "baseline_source": "../Blockchain-core.pdf",

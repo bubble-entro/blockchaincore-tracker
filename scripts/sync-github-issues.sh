@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 TRACKER_JSON="${PROJECT_ROOT}/data/project-tracker.json"
 MODE="${1:---dry-run}"
-TARGET_REPO="${GH_REPO:-corp-ais/blockchain-tracking}"
+TARGET_REPO="${GH_REPO:-bubble-entro/blockchaincore-tracker}"
 
 if [[ "${MODE}" != "--dry-run" && "${MODE}" != "--apply" ]]; then
   echo "Usage: $0 [--dry-run | --apply]" >&2

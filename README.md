@@ -114,5 +114,5 @@ Once you connect a remote GitHub repository (`git remote add origin <url>`) and 
 bash ./scripts/sync-github-issues.sh --dry-run
 
 # Live sync to GitHub Issues & Milestones
-GH_REPO="corp-ais/blockchain-tracking" bash ./scripts/sync-github-issues.sh --apply
+GH_REPO="bubble-entro/blockchaincore-tracker" bash ./scripts/sync-github-issues.sh --apply
 ```
