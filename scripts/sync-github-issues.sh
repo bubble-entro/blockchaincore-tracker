@@ -60,16 +60,17 @@ def resolve_github_token() -> str | None:
         return env_token.strip()
     try:
         proc = subprocess.run(
-            ["git", "credential", "fill"],
+            ["git", "credential-osxkeychain", "get"],
             input="protocol=https\nhost=github.com\n\n",
             text=True,
             capture_output=True,
-            check=True,
+            timeout=5,
+            check=False,
         )
         for line in proc.stdout.splitlines():
             if line.startswith("password="):
                 return line.split("=", 1)[1].strip()
-    except (OSError, subprocess.CalledProcessError):
+    except (OSError, subprocess.SubprocessError):
         return None
     return None
 
