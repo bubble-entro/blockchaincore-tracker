@@ -1,0 +1,55 @@
+name: "Track 01: Core-Blockchain Task (Besu 26.10 / RustEVM)"
+description: "Track work on Besu 26.11-ext (./besu-26.10), RustEVM (./RustEVM Reth+REVM), stateful precompiles (0x1001–0x1006), or Governance"
+title: "[CB] "
+labels: ["track:core-blockchain"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Client / Component
+      options:
+        - "besu-26.10 (Besu 26.11-ext Java Client)"
+        - "RustEVM (Reth 2.11.0 + REVM Rust Client)"
+        - "Both Clients (Besu <-> RustEVM Parity)"
+        - "GovDashboard (Precompile Governance UI)"
+        - "smartcontract (External tsx / Hardhat Validation)"
+    validations:
+      required: true
+  - type: dropdown
+    id: precompile
+    attributes:
+      label: Precompile / Protocol Area
+      options:
+        - "0x1001 NativeMinter"
+        - "0x1002 AddressRegistry"
+        - "0x1003 GasPrice & Pool Floor"
+        - "0x1004 RevenueRatio (4-way split)"
+        - "0x1005 TreasuryRegistry"
+        - "0x1006 GasFeeGrant & nxn_checkFeeGrant"
+        - "0x1007 QBFT Validator Contract / Governance"
+        - "All / Pipeline Extension Hooks"
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Task Description & Objective
+      placeholder: "Describe the protocol change, governance requirement, or parity check..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety_invariants
+    attributes:
+      label: Mandatory Safety & Consensus Invariants
+      options:
+        - label: "Besu: Copies rawInput on line 1 of computePrecompile (prevents caller-memory aliasing)"
+        - label: "Besu & REVM: Enforces direct-call recipient guard (rejects DELEGATECALL and CALLCODE)"
+        - label: "Besu & REVM: Rejects state-mutating selectors when isStatic is true"
+        - label: "Cross-Client Parity: Verified identical storage slots, gas accounting, and post-state root between besu-26.10 and RustEVM"
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Commands & Evidence
+      placeholder: "./gradlew :evm:test :ethereum:core:test | cargo test | npx tsx scripts/test-all-precompiles.ts"
+    validations:
+      required: true

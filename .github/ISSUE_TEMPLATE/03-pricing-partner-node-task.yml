@@ -1,0 +1,35 @@
+name: "Track 03: Pricing Model & Partner Node Task"
+description: "Track partner tier pricing (./carbon-gas/PARTNERNODE.md) or partner node CLI/installer (./blockchain-config-helm/partner-node)"
+title: "[PM] "
+labels: ["track:pricing-partner-node"]
+body:
+  - type: dropdown
+    id: tier_or_component
+    attributes:
+      label: Target Tier or Component
+      options:
+        - "Access-Only Participation (Tier 1)"
+        - "Business Tier — Validator Base (BONSAI)"
+        - "Enterprise Tier — Validator + Archive/RPC Bundle (BONSAI + FOREST)"
+        - "partner-node CLI (./blockchain-config-helm/partner-node/partner-node.sh)"
+        - "partner-installer Signed Package & nodectl (./blockchain-config-helm/partner-installer)"
+        - "ROI / Pricing Calculator (./carbon-gas/blockchain_node_calculator_corrected.html)"
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables & Pricing / Protocol Scope
+      placeholder: "Specify setup fee, monthly raw infra vs. managed package rate (THB 36/USD baseline), or partner-node mode (--fullnode, --archievenode, --fullrpc, --archieverpc)..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      value: |
+        - [ ] Keeps one-time setup fee separate from recurring monthly run-rate
+        - [ ] Clearly distinguishes self-hosted Azure infra cost from all-in managed package price
+        - [ ] Passes `bash ../blockchain-config-helm/partner-node/smoke-tests.sh`
+    validations:
+      required: true

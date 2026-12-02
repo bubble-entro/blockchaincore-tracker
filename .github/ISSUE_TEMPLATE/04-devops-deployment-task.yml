@@ -1,0 +1,32 @@
+name: "Track 04: DevOps, GitOps & Kubernetes Deployment Task"
+description: "Track work on ./blockchain-config-helm, ./node-kube, ./node-k3s, or GitHub Actions CI/CD workflows"
+title: "[DO] "
+labels: ["track:devops-deployment"]
+body:
+  - type: dropdown
+    id: deployment_target
+    attributes:
+      label: Target Deployment Solution
+      options:
+        - "blockchain-config-helm (Multi-Node Config, Docker Compose & Azure AKS)"
+        - "node-kube (Individual K8s Helm Stack — Docker Desktop / Standard K8s)"
+        - "node-k3s (Individual On-Prem k3s Production Appliance — MetalLB, Traefik TLS, Vault, Web3Signer)"
+        - "GitHub Actions CI/CD & GitOps (ArgoCD / Automated Builds & Lint)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Architecture / Workflow Requirement
+      placeholder: "Describe the Kubernetes resource, storage class, ingress/firewall rule, or CI/CD job..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: infra_guardrails
+    attributes:
+      label: Storage & Security Guardrails
+      options:
+        - label: "Besu uses StatefulSet with persistent block/NVMe PVC (managed-premium on AKS, local-path/Longhorn on k3s — never emptyDir or Azure Blob CSI)"
+        - label: "Secrets are injected via Kubernetes Secrets / Vault / CSI, never committed to Helm values.yaml"
+        - label: "Privileged RPC APIs (DEBUG, TRACE, QBFT) and Web3Signer are not publicly exposed without authentication"
+        - label: "Passes helm lint and template rendering checks"

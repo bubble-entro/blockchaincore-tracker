@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Master Project Board & Track Summary
+    url: ../../README.md
+    about: View the executive summary across all 5 tracks and component repositories
+  - name: Architecture & Component Registry
+    url: ../../ARCHITECTURE.md
+    about: Inspect how besu-26.10, RustEVM, blockchain-config-helm, node-kube, node-k3s, carbon-gas, and FireFly connect

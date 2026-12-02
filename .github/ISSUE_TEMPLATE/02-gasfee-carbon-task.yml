@@ -1,0 +1,34 @@
+name: "Track 02: GasFee & Carbon Adaptation Task (./carbon-gas)"
+description: "Track updates or on-chain tests for the Carbon-based Gas Fee Model, PCR lifecycle accounting, or Chain ID 235 parameter alignment"
+title: "[GC] "
+labels: ["track:gasfee-carbon", "repo:carbon-gas"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Model / Testing Area
+      options:
+        - "Canonical Gas Price Equation (OP + CarbonFee / SCR)"
+        - "PCR Emissions Accounting (Dynamic Execution vs Base Power vs Embodied)"
+        - "Chain ID 235 Parameter Adaptation (4 Validators, 3s Block Time, 30M Gas Limit)"
+        - "On-Chain Precompile Testing (0x1003 GasPrice, 0x1004 RevenueRatio, 0x1005 TreasuryRegistry)"
+        - "Hardware Power Coefficient (k, c) Re-measurement"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Objective & Assumptions
+      placeholder: "State whether using 4 validators / 3s block time (deployed) or 16 validators / 5s block time (report benchmark)..."
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification / Regeneration Surface
+      value: |
+        - [ ] Regenerated tables with `python3 ../carbon-gas/report_model_reference.py`
+        - [ ] Verified against `../carbon-gas/CORRECTED_CARBON_GAS_REPORT.md` and `../carbon-gas/IMPLEMENTED_CHAIN_SETTINGS.md`
+        - [ ] Validated on-chain behavior via `../smartcontract/scripts`
+    validations:
+      required: true

@@ -1,0 +1,341 @@
+{
+  "project_name": "Loaffinity / NXN Private Blockchain Ecosystem",
+  "chain_id": 235,
+  "consensus": "QBFT (3s block time, 45s empty block period, 30M gas limit, Prague fork)",
+  "baseline_source": "../Blockchain-core.pdf",
+  "last_updated": "2026-12-02",
+  "repositories": [
+    {
+      "id": "besu-26.10",
+      "name": "besu-26.10",
+      "relative_path": "../besu-26.10",
+      "role": "Latest Blockchain Core Development (Besu 26.11.0 custom extension candidate)",
+      "git_remote": "https://github.com/corp-ais/besu-core.git",
+      "branch": "v26.11-ext",
+      "track_id": "TRK-01"
+    },
+    {
+      "id": "RustEVM",
+      "name": "RustEVM",
+      "relative_path": "../RustEVM",
+      "role": "Alternate EVM Execution Chain (Reth 2.11.0 + REVM with identical Chain ID 235 config & 6 precompiles)",
+      "git_remote": "https://github.com/bubcoco/rev-chain.git",
+      "branch": "precompile",
+      "track_id": "TRK-01"
+    },
+    {
+      "id": "blockchain-config-helm",
+      "name": "blockchain-config-helm",
+      "relative_path": "../blockchain-config-helm",
+      "role": "Core Network Genesis, Node Role TOMLs, 17-Service Docker Compose & Azure AKS Blueprint",
+      "git_remote": "https://github.com/corp-ais/blockchain-config-helm.git",
+      "branch": "fork-sim",
+      "track_id": "TRK-04"
+    },
+    {
+      "id": "partner-node",
+      "name": "blockchain-config-helm/partner-node",
+      "relative_path": "../blockchain-config-helm/partner-node",
+      "role": "Partner Node Config, 4-Mode Onboarding CLI (partner-node.sh) & Signed Host Installer (partner-installer)",
+      "git_remote": "https://github.com/corp-ais/blockchain-config-helm.git",
+      "branch": "fork-sim",
+      "track_id": "TRK-03"
+    },
+    {
+      "id": "node-kube",
+      "name": "node-kube",
+      "relative_path": "../node-kube",
+      "role": "Individual Kubernetes Deployment Solution (Helm chart for Docker Desktop / Standard K8s)",
+      "git_remote": null,
+      "branch": "local-helm",
+      "track_id": "TRK-04"
+    },
+    {
+      "id": "node-k3s",
+      "name": "node-k3s",
+      "relative_path": "../node-k3s",
+      "role": "Individual On-Prem k3s Production Deployment Solution (MetalLB, Traefik TLS, Vault, Web3Signer, MinIO, Loki, Alloy, ArgoCD, Blockscout)",
+      "git_remote": null,
+      "branch": "local-helm",
+      "track_id": "TRK-04"
+    },
+    {
+      "id": "carbon-gas",
+      "name": "carbon-gas",
+      "relative_path": "../carbon-gas",
+      "role": "Business Terms, Carbon-Based Gas Fee Model, PCR Lifecycle Accounting, FinOps Infra Sizing & Partner Pricing",
+      "git_remote": null,
+      "branch": "local-bundle",
+      "track_id": "TRK-02"
+    },
+    {
+      "id": "firefly",
+      "name": "firefly",
+      "relative_path": "../firefly",
+      "role": "Enterprise Data Platform Core (Hyperledger FireFly SuperNode, EVMConnect, Signer, DataExchange, IPFS, BatchPin)",
+      "git_remote": "https://github.com/hyperledger-firefly/firefly.git",
+      "branch": "main",
+      "track_id": "TRK-05"
+    },
+    {
+      "id": "firefly-ui",
+      "name": "firefly-ui",
+      "relative_path": "../firefly-ui",
+      "role": "Enterprise Data Platform UI (:3101/ui for Individual Enterprise Analytics, Token Pool Accounting & Audit)",
+      "git_remote": "https://github.com/hyperledger/firefly-ui",
+      "branch": "main",
+      "track_id": "TRK-05"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "TRK-01",
+      "name": "Core-Blockchain",
+      "pdf_description": "Besu with customize stateful precompile and transaction pipeline",
+      "extended_scope": "Latest Besu 26.11-ext (../besu-26.10) and alternate Reth 2.11.0 + REVM execution chain (../RustEVM) sharing identical genesis and 6 stateful precompiles (0x1001-0x1006)",
+      "pdf_progress": 75,
+      "current_progress": 80,
+      "doc_path": "tracks/01-core-blockchain.md"
+    },
+    {
+      "id": "TRK-02",
+      "name": "GasFee and Carbon Adaptation",
+      "pdf_description": "Revise the gas fee formula and adapt to core-blockchain",
+      "extended_scope": "Canonical Carbon-Gas fee formula (OP + CarbonFee = OP * (1 + SCR_decimal)), PCR lifecycle separation, and Chain ID 235 (4 validators, 3s block) adaptation in ../carbon-gas",
+      "pdf_progress": 75,
+      "current_progress": 75,
+      "doc_path": "tracks/02-gasfee-carbon-adaptation.md"
+    },
+    {
+      "id": "TRK-03",
+      "name": "Pricing Model & Partner Node",
+      "pdf_description": "Tier, Role and bundle pricing for partner sale",
+      "extended_scope": "Partner participation tiers (Access-Only, Business BONSAI, Enterprise BONSAI+FOREST) in ../carbon-gas/PARTNERNODE.md and partner node CLI/installer in ../blockchain-config-helm/partner-node",
+      "pdf_progress": 75,
+      "current_progress": 80,
+      "doc_path": "tracks/03-pricing-and-partner-node.md"
+    },
+    {
+      "id": "TRK-04",
+      "name": "DevOps & Deployment Solutions",
+      "pdf_description": "Design workflow for GitOps and Kubernetes of Blockchain Development lifecycle",
+      "extended_scope": "Multi-node config & AKS blueprint (../blockchain-config-helm), individual K8s Helm stack (../node-kube), individual on-prem k3s appliance (../node-k3s), and GitHub Actions CI/CD",
+      "pdf_progress": 25,
+      "current_progress": 60,
+      "doc_path": "tracks/04-devops-and-deployments.md"
+    },
+    {
+      "id": "TRK-05",
+      "name": "Enterprise Data Platform (FireFly & FireFly UI)",
+      "pdf_description": "Enterprise individual analytics, accounting and audit platform",
+      "extended_scope": "Hyperledger FireFly (../firefly) and FireFly UI (../firefly-ui) integrated with Chain ID 235 for participant analytics, token pool accounting, and BatchPin audit trails",
+      "pdf_progress": 0,
+      "current_progress": 70,
+      "doc_path": "tracks/05-enterprise-data-firefly.md"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "M1: Protocol, Precompile Security & Carbon Equation Foundation",
+      "state": "closed",
+      "due_on": "2026-11-15"
+    },
+    {
+      "id": "M2",
+      "title": "M2: Besu 26.11 Port, RustEVM Alternate Chain, Individual K8s/k3s & FireFly Stack",
+      "state": "open",
+      "due_on": "2026-12-25"
+    },
+    {
+      "id": "M3",
+      "title": "M3: On-Chain Carbon-Gas Testing, Commercial Pricing Sign-off & GitHub Actions CI/CD",
+      "state": "open",
+      "due_on": "2027-01-20"
+    },
+    {
+      "id": "M4",
+      "title": "M4: Production Rollout, Governance Cutover & Optional FeeGrant Ledger",
+      "state": "open",
+      "due_on": "2027-02-28"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "CB-01",
+      "track_id": "TRK-01",
+      "title": "Precompile primary security",
+      "pdf_status": "Completed",
+      "status": "Completed",
+      "milestone": "M1",
+      "repositories": ["besu-26.10", "RustEVM"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "repo:RustEVM", "status:completed"],
+      "summary": "Enforce rawInput.copy() on line 1 of computePrecompile (preventing caller-memory aliasing and Bonsai TrieLogLayer corruption), direct-call recipient guard (rejecting DELEGATECALL/CALLCODE), and STATICCALL write rejection across 0x1001-0x1006."
+    },
+    {
+      "id": "CB-02",
+      "track_id": "TRK-01",
+      "title": "Customize Transaction pipeline",
+      "pdf_status": "Completed",
+      "status": "Completed",
+      "milestone": "M1",
+      "repositories": ["besu-26.10", "RustEVM"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "repo:RustEVM", "status:completed"],
+      "summary": "Implement FeeGrantCandidateMarker upfront gas bypass, FeeGrantResolver scoped-over-wildcard resolution, FeeGrantSettlementHelper 4-way RevenueRatio split & actual-payer refund, GasPriceStateReader pool floor, zero-balance eth_estimateGas, and nxn_checkFeeGrant."
+    },
+    {
+      "id": "CB-03",
+      "track_id": "TRK-01",
+      "title": "Make customized processor part to extension point",
+      "pdf_status": "Completed",
+      "status": "Completed",
+      "milestone": "M2",
+      "repositories": ["besu-26.10"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "status:completed"],
+      "summary": "Isolate custom protocol behavior into 16 standalone Java classes and 10 narrow upstream hooks with zero .gradle edits; ported to besu-26.10 (v26.11-ext) alongside TopLevelTransactionSupport.creditCoinbase."
+    },
+    {
+      "id": "CB-04",
+      "track_id": "TRK-01",
+      "title": "Define Governance system",
+      "pdf_status": "In progress",
+      "status": "In progress",
+      "milestone": "M3",
+      "repositories": ["besu-26.10", "blockchain-config-helm"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "status:in-progress"],
+      "summary": "Define on-chain/off-chain governance policy for Ownable precompiles (0x1001-0x1006), QBFT validator contract (0x1007), and GovDashboard operator controls."
+    },
+    {
+      "id": "CB-05",
+      "track_id": "TRK-01",
+      "title": "Detail of each role, description, limitation",
+      "pdf_status": "In progress",
+      "status": "In progress",
+      "milestone": "M2",
+      "repositories": ["besu-26.10", "blockchain-config-helm"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "repo:blockchain-config-helm", "status:in-progress"],
+      "summary": "Document comprehensive matrix of on-chain roles (owner, granter, grantee, provider, treasury, coinbase), precompile runtime limitations, and node roles (bootValidator, validator, rpc, explorer)."
+    },
+    {
+      "id": "CB-06",
+      "track_id": "TRK-01",
+      "title": "FeeGrant Ledger (Optional)",
+      "pdf_status": "Not started",
+      "status": "Not started",
+      "milestone": "M4",
+      "repositories": ["besu-26.10", "firefly"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "priority:optional", "status:not-started"],
+      "summary": "Design optional ledger/indexing mechanism for sponsored gas debits, rebates, and period budget resets across GasFeeGrant (0x1006) and enterprise analytics."
+    },
+    {
+      "id": "CB-07",
+      "track_id": "TRK-01",
+      "title": "Besu 26.11 JDK 25 Verification & RustEVM Differential Parity",
+      "pdf_status": "In progress",
+      "status": "In progress",
+      "milestone": "M2",
+      "repositories": ["besu-26.10", "RustEVM"],
+      "labels": ["track:core-blockchain", "repo:besu-26.10", "repo:RustEVM", "status:in-progress"],
+      "summary": "Compile and run full Gradle test suites on besu-26.10 (v26.11-ext) under JDK 25 and execute differential state-root parity tests against RustEVM (Reth 2.11.0 + REVM)."
+    },
+    {
+      "id": "GC-01",
+      "track_id": "TRK-02",
+      "title": "Review and revise the equation",
+      "pdf_status": "Completed",
+      "status": "Completed",
+      "milestone": "M1",
+      "repositories": ["carbon-gas"],
+      "labels": ["track:gasfee-carbon", "repo:carbon-gas", "status:completed"],
+      "summary": "Lock canonical formula gas_price_gwei = OP_gwei + carbon_fee_gwei = OP_gwei * (1 + SCR_decimal), separate dynamic execution carbon from base-power (~68.962 NXN/yr/validator) and embodied emissions, and adapt to Chain ID 235 (4 validators, 3s block time)."
+    },
+    {
+      "id": "GC-02",
+      "track_id": "TRK-02",
+      "title": "Testing (Carbon-Gas & On-Chain Precompile Validation)",
+      "pdf_status": "Not started",
+      "status": "Not started",
+      "milestone": "M3",
+      "repositories": ["carbon-gas", "besu-26.10", "RustEVM"],
+      "labels": ["track:gasfee-carbon", "repo:carbon-gas", "repo:besu-26.10", "status:not-started"],
+      "summary": "Execute end-to-end validation of GasPrice (0x1003) floor enforcement (100.000499900 Gwei for 4 validators / 3s block) and 4-way RevenueRatio (0x1004) / TreasuryRegistry (0x1005) settlement on Chain ID 235."
+    },
+    {
+      "id": "PM-01",
+      "track_id": "TRK-03",
+      "title": "Role and bundle in package",
+      "pdf_status": "Completed",
+      "status": "Completed",
+      "milestone": "M1",
+      "repositories": ["carbon-gas", "partner-node"],
+      "labels": ["track:pricing-partner-node", "repo:carbon-gas", "repo:partner-node", "status:completed"],
+      "summary": "Define Access-Only (Tier 1), Business Validator (BONSAI), and Enterprise Validator + Archive/RPC (BONSAI + FOREST) packages and implement partner-node.sh 4-mode CLI (--fullnode, --archievenode, --fullrpc, --archieverpc)."
+    },
+    {
+      "id": "PM-02",
+      "track_id": "TRK-03",
+      "title": "Detail ของสิ่งที่ได้ในแต่ละ package (Package Deliverables)",
+      "pdf_status": "In progress",
+      "status": "In progress",
+      "milestone": "M2",
+      "repositories": ["carbon-gas", "partner-node"],
+      "labels": ["track:pricing-partner-node", "repo:carbon-gas", "repo:partner-node", "status:in-progress"],
+      "summary": "Specify detailed deliverables per partner package: signed network package, partner-node.sh / nodectl installer, VM & Premium SSD sizing (256 GiB-2 TiB), self-hosted vs. managed responsibilities, and SLA boundaries."
+    },
+    {
+      "id": "PM-03",
+      "track_id": "TRK-03",
+      "title": "Pricing Model (Commercial Rate Card & ROI Sign-off)",
+      "pdf_status": "Not started",
+      "status": "Not started",
+      "milestone": "M3",
+      "repositories": ["carbon-gas"],
+      "labels": ["track:pricing-partner-node", "repo:carbon-gas", "status:not-started"],
+      "summary": "Finalize commercial rate card (THB 36/USD baseline), 24-month TCO & Table 6.3 validator ROI schedules, and commercial contract schedules for partner sales."
+    },
+    {
+      "id": "DO-01",
+      "track_id": "TRK-04",
+      "title": "Design Architecture with full essential kubernetes service",
+      "pdf_status": "In progress",
+      "status": "In progress",
+      "milestone": "M2",
+      "repositories": ["blockchain-config-helm", "node-kube", "node-k3s"],
+      "labels": ["track:devops-deployment", "repo:blockchain-config-helm", "repo:node-kube", "repo:node-k3s", "status:in-progress"],
+      "summary": "Deliver multi-node AKS architecture (AZURE-DEPLOYMENT.md), individual K8s Helm deployment (node-kube), and hardened on-prem k3s single-node production appliance (node-k3s with MetalLB, Traefik TLS, Vault, Web3Signer, MinIO, Loki, Alloy, ArgoCD, Blockscout)."
+    },
+    {
+      "id": "DO-02",
+      "track_id": "TRK-04",
+      "title": "GithubAction workflow",
+      "pdf_status": "Not started",
+      "status": "Not started",
+      "milestone": "M3",
+      "repositories": ["besu-26.10", "RustEVM", "blockchain-config-helm", "node-kube", "node-k3s"],
+      "labels": ["track:devops-deployment", "status:not-started"],
+      "summary": "Implement GitHub Actions CI/CD workflows for Besu 26.11 JDK 25 build/test & image provenance, RustEVM cargo test/clippy, Helm chart lint/template validation, and partner-node smoke tests."
+    },
+    {
+      "id": "FF-01",
+      "track_id": "TRK-05",
+      "title": "FireFly & FireFly-UI Private-Chain Bootstrap on Chain ID 235",
+      "pdf_status": "Completed",
+      "status": "Completed",
+      "milestone": "M2",
+      "repositories": ["firefly", "firefly-ui", "blockchain-config-helm"],
+      "labels": ["track:enterprise-data-firefly", "repo:firefly", "status:completed"],
+      "summary": "Configure docker-compose.firefly.yaml (evmconnect, firefly-signer, dataexchange-https, ipfs, postgres) and automated Chain ID 235 scripts (firefly-up.sh, deploy-batchpin.mjs, firefly-register-token-pools.sh, seed-dlm.sh)."
+    },
+    {
+      "id": "FF-02",
+      "track_id": "TRK-05",
+      "title": "Enterprise Individual Analytics, Token Pool Accounting & BatchPin Audit Workflows",
+      "pdf_status": "In progress",
+      "status": "In progress",
+      "milestone": "M2",
+      "repositories": ["firefly", "firefly-ui"],
+      "labels": ["track:enterprise-data-firefly", "repo:firefly", "status:in-progress"],
+      "summary": "Standardize FireFly UI (:3101/ui) and API workflows for individual enterprise analytics, ERC-20/loyalty token pool accounting reconciliation, and cryptographic BatchPin audit trail verification."
+    }
+  ]
+}

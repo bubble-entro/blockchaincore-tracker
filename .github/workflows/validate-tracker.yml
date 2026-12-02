@@ -1,0 +1,24 @@
+name: Validate Project Tracker
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  validate-tracker:
+    name: Validate Tracker Schema & Markdown Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate project-tracker.json & required documentation
+        run: python3 ./scripts/generate-report.py --ci-check

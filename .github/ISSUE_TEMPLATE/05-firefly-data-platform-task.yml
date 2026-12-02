@@ -1,0 +1,34 @@
+name: "Track 05: Enterprise Data Platform Task (FireFly & FireFly UI)"
+description: "Track private-chain enterprise analytics, token pool accounting, and BatchPin audit workflows in ./firefly and ./firefly-ui"
+title: "[FF] "
+labels: ["track:enterprise-data-firefly", "repo:firefly"]
+body:
+  - type: dropdown
+    id: capability
+    attributes:
+      label: Enterprise Data Capability
+      options:
+        - "Enterprise Individual Analytics (FireFly UI :3101/ui & Operations/Events)"
+        - "Token Pool Accounting (ERC-20 / Loyalty Mint, Burn, Transfer Reconciliation)"
+        - "Immutable Audit & Compliance (BatchPin On-Chain Anchoring, IPFS & DataExchange)"
+        - "Contract & Identity Registration Automation (../scripts/firefly-*.sh)"
+        - "Partner / Multi-Org FireFly Node Deployment"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Requirement & Data Flow
+      placeholder: "Describe the analytics view, accounting reconciliation rule, or audit verification workflow on Chain ID 235..."
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Steps
+      value: |
+        - [ ] Chain ID 235 RPC and `BatchPin` contract verified via `../scripts/firefly-up.sh`
+        - [ ] Token pools and contracts registered via `../scripts/firefly-register-token-pools.sh`
+        - [ ] Verified in FireFly UI (`http://127.0.0.1:3101/ui`) and `../scripts/verify.sh`
+    validations:
+      required: true
